@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organic Chemistry Reagents | Class 11 & 12</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-slate-200 font-inter min-h-screen">
+
+  <!-- ===== HEADER / AI SEARCH ===== -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center gap-4">
+      <h1 class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent whitespace-nowrap">
+        ⚗️ Organic Reagents
+      </h1>
+      <div class="relative flex-1 w-full">
+        <input
+          id="aiSearchInput"
+          type="text"
+          placeholder="Koi bhi reagent ya question pucho... (e.g., Tollens reagent kya hai?)"
+          class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 placeholder-slate-500"
+        />
+        <button
+          id="aiSearchBtn"
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition"
+        >
+          AI Search
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+
+    <!-- Reagent Grid Section -->
+    <section>
+      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span>
+        Important Reagents (Class 11 & 12)
+      </h2>
+      <div id="reagentGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Reagent cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- AI Chat Panel -->
+    <section id="aiChatSection" class="glass rounded-2xl p-5 hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          AI Bot
+        </h3>
+        <button id="closeChatBtn" class="text-slate-500 hover:text-slate-300 text-sm">✕</button>
+      </div>
+      <div id="aiChatMessages" class="space-y-3 max-h-80 overflow-y-auto mb-4 text-sm"></div>
+      <div class="flex gap-2">
+        <input
+          id="aiChatInput"
+          type="text"
+          placeholder="Ask anything about organic chemistry..."
+          class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"
+        />
+        <button id="aiChatSendBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+          Send
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FLOATING AI BUTTON (selection ke liye) ===== -->
+  <div id="floatingAiBtn" class="fixed bottom-6 right-6 hidden z-50">
+    <button
+      id="explainSelectionBtn"
+      class="bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold px-5 py-3 rounded-full shadow-lg shadow-emerald-500/30 hover:scale-105 transition flex items-center gap-2 text-sm"
+    >
+      🤖 Explain Selected
+    </button>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-sm px-5 py-2.5 rounded-full shadow-xl hidden z-50"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+          </html> 
