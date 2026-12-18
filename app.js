@@ -2,9 +2,9 @@
 // ⚠️ IMPORTANT: Apna Gemini API key yahan daalein.
 // Free key: https://aistudio.google.com/app/apikey
 // Security ke liye key ko restrict karein (HTTP referrer: your-github-pages-domain)
-const GEMINI_API_KEY = "AQ.Ab8RN6Ipa9tfTf61vPUupJ5wkzebt0dniCi2huohoXuqAVTS-Q";
+const GEMINI_API_KEY = "AQ.Ab8RN6Lo_X--O1IMUKDiF1t-zC_WmYwDwUBATGyGGvA2-qYDVQ";
 const GEMINI_MODEL = "gemini-3.5-flash-lite"; // Ya latest available model check karein
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent `;
 
 // ================= DOM ELEMENTS =================
 const reagentGrid = document.getElementById("reagentGrid");
@@ -82,7 +82,8 @@ async function askAI(prompt) {
   try {
     const response = await fetch(GEMINI_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json"
+                "x-goog-api-key": AQ.Ab8RN6Lo_X--O1IMUKDiF1t-zC_WmYwDwUBATGyGGvA2-qYDVQ   // <-- key yahan header mein jayegi },
       body: JSON.stringify({
         contents: [{
           parts: [{
