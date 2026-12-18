@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap');
+
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --border: #1e293b;
+  --accent: #10b981;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at top, #0f172a 0%, #020617 60%);
+  min-height: 100vh;
+}
+
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+/* Reagent Card */
+.reagent-card {
+  background: linear-gradient(145deg, #0f172a, #0b1220);
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.reagent-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.reagent-card:hover {
+  border-color: #10b981;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.12);
+}
+.reagent-card:hover::before { opacity: 1; }
+
+.reagent-name {
+  font-weight: 600;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+}
+.reagent-formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin: 4px 0;
+}
+.reagent-function {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* AI Chat Messages */
+.ai-msg-user {
+  background: #1e293b;
+  border-radius: 12px 12px 4px 12px;
+  padding: 8px 12px;
+  margin-left: auto;
+  max-width: 85%;
+  width: fit-content;
+  color: #e2e8f0;
+}
+.ai-msg-bot {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px 12px 12px 4px;
+  padding: 8px 12px;
+  max-width: 90%;
+  width: fit-content;
+  color: #d1fae5;
+  line-height: 1.6;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reagent-card, .ai-msg-bot, .ai-msg-user {
+  animation: fadeIn 0.3s ease;
+}
